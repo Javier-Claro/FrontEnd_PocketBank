@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark"> <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PocketBank - Casino</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Script inline para evitar flash de tema al cargar -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+    <style>
+        .casino-wrapper {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: center;
+        }
+        .roulette-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+        .canvas-area {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 20px auto;
+        }
+        #wheelCanvas {
+            border: 8px solid var(--primary-blue);
+            border-radius: 50%;
+            transition: transform 4s cubic-bezier(0.1, 0, 0.1, 1);
+        }
+        .pointer {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 15px solid transparent;
+            border-right: 15px solid transparent; border-top: 30px solid var(--delete-bg);
+            z-index: 10;
+        }
+        .prize-info { margin: 20px 0; font-size: 1.4em; font-weight: 700; min-height: 1.5em; }
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">PocketBank</h1>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="casino-wrapper">
+            <div class="roulette-card">
+                <h2 style="color: var(--primary-blue);">Ruleta de la Suerte</h2>
+                <p style="color: var(--text-light);">Costo por giro: 25,00 €</p>
+
+                <div class="canvas-area">
+                    <div class="pointer"></div>
+                    <canvas id="wheelCanvas" width="300" height="300"></canvas>
+                </div>
+
+                <div id="prizeMsg" class="prize-info"></div>
+                <button id="spinBtn" class="btn btn-transfers">¡GIRAR RULETA!</button>
+                <a href="dashboard.html" class="btn back-btn" style="display: block; margin-top: 15px;">Volver al Dashboard</a>
+            </div>
+        </section>
+    </main>
+
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="modal.js"></script>
+    <script src="validators.js"></script>
+    <script src="theme.js"></script>
+    <script src="ruleta.js"></script>
+</body>
+</html>

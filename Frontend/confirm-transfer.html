@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Transferencia</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Script inline para evitar flash de tema al cargar -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">PocketBank</h1>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="user-info.html" id="user-info">Información del Usuario</a></li>
+                    <li><a href="#" id="logout">Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="confirm-section">
+            <div class="container">
+                <h2>Confirmar Transferencia</h2>
+                <p>¿Estás seguro de que quieres transferir?</p>
+                <div id="transferDetails">
+                    <!-- Detalles se cargarán aquí -->
+                </div>
+                <button id="confirmBtn" class="btn">Confirmar Transferencia</button>
+                <a href="transferencias.html" class="btn back-btn">Cancelar</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PocketBank. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="modal.js"></script>
+    <script src="validators.js"></script>
+    <script src="theme.js"></script>
+    <script src="confirm-transfer.js"></script>
+</body>
+</html>

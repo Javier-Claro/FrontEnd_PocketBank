@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Eliminación de Usuario</title>
+    <link rel="stylesheet" href="styles.css">    <!-- Script inline para evitar flash de tema al cargar -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script></head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">PocketBank</h1>
+            <nav>
+                <ul>
+                    <li><a href="admin-dashboard.html">Dashboard Admin</a></li>
+                    <li><a href="admin-users.html">Administrar Usuarios</a></li>
+                    <li><a href="#" id="logout">Cerrar Sesión</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+        <section class="confirm-section">
+            <div class="container">
+                <h2>Confirmar Eliminación de Usuario</h2>
+                <p>¿Estás seguro de que quieres eliminar este usuario? Esta acción no se puede deshacer.</p>
+                <div id="userDetails">
+                    <!-- Detalles del usuario se cargarán aquí -->
+                </div>
+                <button id="confirmDelete" class="btn delete-btn">Eliminar Usuario</button>
+                <a href="admin-users.html" class="btn back-btn">Cancelar</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PocketBank. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="modal.js"></script>
+    <script src="validators.js"></script>
+    <script src="session-check.js"></script>
+    <script src="theme.js"></script>
+    <script src="confirm-delete-user.js"></script>
+</body>
+</html>
